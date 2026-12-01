@@ -12,6 +12,7 @@ Recapp 是一款回顧整理 App，給生活很忙、標準又很高的大學生
 | --- | --- |
 | `index.html` | **使用者測試版**。打開就是 App 首頁，沒有開場動畫和登入。內嵌 26 張美國打工度假的測試照片，以及 20 張 Library 過去紀錄的照片。 |
 | `prototype/index.html` | **完整原型**。包含開場動畫、登入／註冊、左側流程導覽、全螢幕展示和情境測試頁，照片是手繪示意圖。 |
+| https://balala-bubu.github.io/Recapp/Recapp_Wizard_of_Oz.html | 預設答案的測試介面， |
 
 兩個檔案都是單一 HTML，不需要安裝或建置，用瀏覽器打開就能操作。
 
