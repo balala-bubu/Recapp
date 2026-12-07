@@ -879,6 +879,21 @@ figcaption:empty::before{content:"點這裡寫這張照片的文字";color:var(-
 .skipd .sug{animation:none}
 .pkl .pk .grow{min-width:0}
 .pkl .pk .grow{flex:1}
+/* stepper */
+.stp{display:flex;align-items:center;gap:10px;padding:2px 16px 6px}
+.stp .dn{width:40px;height:40px;flex:none}.stp .dn path{fill:none;stroke:var(--line);stroke-width:4;stroke-linecap:round}.stp .dn path.d{stroke:var(--coral)}.stp .dn path.c{stroke:var(--ink)}
+.stp .dn text{font:700 10px var(--display);fill:var(--ink);text-anchor:middle}
+.stp ol{flex:1;display:flex;list-style:none;margin:0;padding:0;position:relative}
+.stp li{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;position:relative;font-size:10.5px;color:var(--muted);letter-spacing:.02em;white-space:nowrap}
+.stp li::before{content:"";position:absolute;top:11px;right:50%;width:100%;height:2px;background:var(--line);z-index:0}.stp li:first-child::before{display:none}
+.stp li.d::before,.stp li.c::before{background:var(--coral)}
+.stp li i{position:relative;z-index:1;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);background:var(--surface);display:grid;place-items:center;font:700 11px var(--display);font-style:normal}
+.stp li.d i{background:var(--coral);border-color:var(--coral);color:#fff}.stp li.d i svg.i{width:13px;height:13px;stroke-width:3}
+.stp li.c i{border-color:var(--ink);background:var(--ink);color:var(--surface);box-shadow:0 0 0 4px color-mix(in srgb,var(--ink) 14%,transparent)}
+.stp li.c span{color:var(--ink);font-weight:700}
+.stex{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:var(--alt);animation:rise .35s var(--ease) both}.stex small{display:block;font-size:12px;font-weight:700;color:var(--coral-t);letter-spacing:.04em}.stex p{margin:4px 0 0;font-size:14.5px;line-height:1.8;letter-spacing:.03em}
+p.stex{background:none;padding:0;margin:8px 2px 0;font-size:13px;color:var(--muted)}
+.fold>textarea[readonly]{font-size:12.5px;line-height:1.7;color:var(--muted)}
 </style>
 </head>
 <body class="present">
@@ -916,7 +931,7 @@ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14
 chat:'<path d="M4 5h16v11H9l-5 4z"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.4M12 17h.01"/>',
 pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',find:'<rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="10.5" r="3"/><path d="M14.2 12.7L16 14.5"/>',
 plus:'<path d="M12 5v14M5 12h14"/>',share:'<path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>',
-home:'<path d="M4 11l8-7 8 7v9H4z"/>',book:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>',down:'<path d="M12 5v14M6 13l6 6 6-6"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',play:'<path d="M8 5l11 7-11 7z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',zoom:'<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',up:'<path d="M12 19V5M6 11l6-6 6 6"/>',dn:'<path d="M12 5v14M6 13l6 6 6-6"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>',moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>'};
+home:'<path d="M4 11l8-7 8 7v9H4z"/>',book:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>',down:'<path d="M12 5v14M6 13l6 6 6-6"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',play:'<path d="M8 5l11 7-11 7z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',zoom:'<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',up:'<path d="M12 19V5M6 11l6-6 6 6"/>',dn:'<path d="M12 5v14M6 13l6 6 6-6"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>',moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>'};
 const I=(n,a='')=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true" ${a}>${P[n]}</svg>`;
 const cap=(w=28,c='var(--ink)',sm='var(--surface)')=>`<svg viewBox="0 0 64 40" width="${w}" aria-hidden="true"><path d="M6 35C6 17 16 7 30 7c12 0 20 8 22 20l9 4c2 1 2 4-1 4z" fill="${c}"/><path d="M29 9c-4 8-5 17-4 26" stroke="${sm}" stroke-width="2.5" fill="none"/><circle cx="30" cy="5.5" r="3.6" fill="var(--coral)"/></svg>`;
 /* scenes: drawn placeholders standing in for the user's photos */
@@ -953,7 +968,7 @@ const STAGES=[['開始',[['0','情境測試','scenario'],['0','開場介紹','in
 const USER={name:'小安',authed:false};
 const PREF={fmt:'igpost',remindMonth:true,remindYear:true,saveLib:true,voice:'中文（台灣）'};
 const wozMode=false;
-let S;const fresh=()=>({woz:wozMode,cur:'home',title:'',format:PREF.fmt,start:null,end:null,cm:11,picking:false,mats:{photo:true,text:true,music:false},photos:[],pf:null,done:{photo:false,text:false,music:false},tm:{recall:false,chat:false,guide:false,write:false,find:false},mix:null,mixSig:'',task:false,just:null,textFrom:'',recall:['','',''],ri:0,chat:[],chatInput:'',typing:false,g:['','',''],gi:0,words:[],moment:'',write:'',notes:[],music:null,links:[],saved:false,libView:'m',rs:0,newMsg:false,published:[],generated:false,view:null,pageFrom:'flow',layout:null,method:null,style:'',extra:'',post:{all:'',per:{},sum:''},aiTips:'',matsOpen:true,matsOpenAI:false,tipsOpen:true,pickExtra:[]});
+let S;const fresh=()=>({woz:wozMode,cur:'home',title:'',format:PREF.fmt,start:null,end:null,cm:11,picking:false,mats:{photo:true,text:true,music:false},photos:[],pf:null,done:{photo:false,text:false,music:false},tm:{recall:false,chat:false,guide:false,write:false,find:false},mix:null,mixSig:'',task:false,just:null,textFrom:'',recall:['','',''],ri:0,chat:[],chatInput:'',typing:false,g:['','',''],gi:0,words:[],moment:'',write:'',notes:[],music:null,links:[],saved:false,libView:'m',rs:0,newMsg:false,published:[],generated:false,view:null,pageFrom:'flow',layout:null,method:null,style:'none',styleCustom:'',extra:'',post:{all:'',per:{},sum:''},aiTips:'',matsOpen:true,matsOpenAI:false,tipsOpen:true,pickExtra:[]});
 S=fresh();
 let timers=[];const later=(f,ms)=>timers.push(setTimeout(f,ms));const clearT=()=>{timers.forEach(clearTimeout);timers=[]};
 const fmt=()=>FORMATS.find(f=>f.id===S.format);
@@ -993,7 +1008,14 @@ const OK={compose:()=>hasText(),q1:()=>!!S.title.trim(),q3:()=>S.end!=null,recal
 /* ===== v2: how the text becomes a post ===== */
 const LAYOUTS=[['A','全部的圖配一篇文','所有照片放在一起，下面接一篇完整的文字。'],['B','每張圖各配一段文','每張照片都有自己的一段話，滑到哪張就看到哪段。'],['C','第一張放總結，其他各自配文','第一張照片配整篇的總結，第二張起每張配一段。']];
 const METH=[['ai','請 AI 貼近原話整合','spark','若選擇此選項，Recapp 會把你記下的文字整理成一段指令。你複製到 ChatGPT 等 AI 工具，AI 會用貼近你原話的方式統整成完整內容，再把結果貼回來。'],['dir','請 AI 給寫作方向','help','若選擇此選項，Recapp 會產生一段指令，請 AI 給你開頭、段落和重點的建議。AI 不會幫你寫，最後的文字由你自己完成。'],['self','自己寫','pen','若選擇此選項，你所記錄的內容會原封不動列出來當素材，讓你在下一步參照，自行完成最後的文字內容。']];
-const STYLES=['溫暖','反思型','搞笑型'];
+const STYLES=[['none','不特別設定','照我原本的語氣就好','第一天上班，帽子太大，我緊張到點單講錯三次。'],
+ ['warm','溫暖','語氣柔和，多寫身邊的人和感謝','第一天上班，帽子太大、點單講錯三次，還好身邊有一群會對我比讚的同事。'],
+ ['reflect','反思型','多寫當時的想法，和現在回頭看的體會','第一天上班，我緊張到點單講錯三次。現在回頭看，那頂太大的帽子，好像就是當時還撐不起來的我。'],
+ ['funny','搞笑型','輕鬆、自嘲，讓人讀了會笑','上班第一天就解鎖成就：帽子大到遮住眼睛、點單講錯三次，經理還很淡定地說 You’ll be fine。'],
+ ['diary','簡潔日記','短句，照時間記下發生的事','6/22，第一天上班。帽子太大。點單講錯三次。經理說：You’ll be fine。'],
+ ['letter','寫給未來的自己','像一封信，對以後的自己說話','給以後的我：還記得第一天上班帽子太大、點單講錯三次嗎？你後來真的沒事。'],
+ ['custom','自己填寫','用你的話描述想要的感覺','']];
+const styleText=()=>{if(S.style==='custom')return S.styleCustom.trim()||'照我原本的語氣就好';const s=STYLES.find(x=>x[0]===S.style)||STYLES[0];return s[0]==='none'?s[2]:`${s[1]}（${s[2]}）`};
 const hasLayout=()=>['igpost','fb'].includes(S.format);
 const isAI=()=>S.method==='ai'||S.method==='dir';
 const usePer=()=>hasLayout()&&(S.layout==='B'||S.layout==='C')&&S.photos.length>0;
@@ -1005,6 +1027,10 @@ function setupSteps(){const a=[];if(hasLayout())a.push('layout');a.push('method'
 const SETUP=['layout','method','extra','prompt','compose'];
 const prevOf=cur=>{const a=setupSteps(),k=a.indexOf(cur);return k>0?a[k-1]:'textMenu'};
 const nextOf=cur=>{const a=setupSteps(),k=a.indexOf(cur);return a[k+1]||'compose'};
+const STL={layout:'配圖',method:'整理方式',extra:'要求',prompt:'指令',compose:'寫文字',page:'預覽'};
+function stepper(cur){const st=(S.method?setupSteps():[...(hasLayout()?['layout']:[]),'method','extra','prompt','compose']).concat('page'),N=st.length,k=Math.max(0,st.indexOf(cur));
+ const arc=i=>{const g=N>4?9:12,a0=(i*360/N+g/2-90)*Math.PI/180,a1=((i+1)*360/N-g/2-90)*Math.PI/180,r=16,c=20;return `M${(c+r*Math.cos(a0)).toFixed(2)} ${(c+r*Math.sin(a0)).toFixed(2)}A${r} ${r} 0 0 1 ${(c+r*Math.cos(a1)).toFixed(2)} ${(c+r*Math.sin(a1)).toFixed(2)}`};
+ return `<div class="stp" aria-label="第 ${k+1} 步，共 ${N} 步"><svg class="dn" viewBox="0 0 40 40" aria-hidden="true">${st.map((_,i)=>`<path d="${arc(i)}" class="${i<k?'d':i===k?'c':''}"/>`).join('')}<text x="20" y="23.5">${k+1}/${N}</text></svg><ol>${st.map((x,i)=>`<li class="${i<k?'d':i===k?'c':''}"><i>${i<k?I('check'):i+1}</i><span>${STL[x]}</span></li>`).join('')}</ol></div>`}
 const stepTag=cur=>{const a=setupSteps().filter(x=>x!=='compose'),k=a.indexOf(cur);return k<0?'<span></span>':`<span class="steptag">第 ${k+1} 步</span>`};
 const photoLine=()=>S.photos.map((p,i)=>`${i+1}. ${PH[p]}（${PHD[p]}）`).join('\n');
 function layoutLine(){if(!hasLayout())return '';const n=S.photos.length;
@@ -1013,7 +1039,7 @@ function layoutLine(){if(!hasLayout())return '';const n=S.photos.length;
  return '配圖方式：全部的照片配一篇完整的文字。'}
 function matText(){const r=rawParts().map(x=>`- （${x.src}）${x.t}`);if(S.words.length)r.push(`- （問題引導・形容這段時間的詞）${S.words.join('、')}`);return r.join('\n')||'- （還沒有記下文字）'}
 function buildPrompt(){const t=S.title||'暑假去美國打工度假的兩個月',f=fmt().n,ll=layoutLine(),ph=S.photos.length?`\n照片順序：\n${photoLine()}\n`:'';
- const req=[`風格：${S.style||'照我原本的語氣就好'}`,`我的其他要求：${S.extra.trim()||'無'}`];
+ const req=[`風格：${styleText()}`,`我的其他要求：${S.extra.trim()||'無'}`];
  if(S.method==='dir')return `以下是我回顧「${t}」時零碎記下的文字。我想自己寫一篇「${f}」，請不要幫我寫成完整的文章，只要給我：\n1. 兩到三個可以開頭的方向\n2. 哪些內容值得多寫一點，為什麼\n3. 建議的段落順序${hasLayout()&&S.layout?`（配圖方式是「${LAYOUTS.find(x=>x[0]===S.layout)[1]}」，共 ${S.photos.length} 張照片）`:''}\n\n${req.join('\n')}\n${ph}\n我的文字：\n${matText()}`;
  return `以下是我回顧「${t}」時零碎記下的文字。請幫我整理成一篇「${f}」。\n\n規則：\n- 盡量保留我的用詞和語氣，只調整順序、刪掉重複、補上必要的連接詞。\n- 不要加入我沒有提到的事件、細節或感受。\n- ${req[0]}\n- ${req[1]}${ll?`\n- ${ll}`:''}\n${ph}\n我的文字：\n${matText()}`}
 function splitByPhoto(text){const re=/照片\s*(\d+)\s*[：:．.、）)]?/g,hits=[];let m;while((m=re.exec(text)))hits.push({n:+m[1],at:m.index,end:re.lastIndex});
@@ -1022,7 +1048,7 @@ function splitByPhoto(text){const re=/照片\s*(\d+)\s*[：:．.、）)]?/g,hits
 function copyText(t,okMsg){const fall=()=>{const ta=curEl&&curEl.querySelector('#ptext');if(ta){ta.focus();ta.select();toast('已選取，請按「拷貝」')}else toast('請長按文字複製')};
  try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>toast(okMsg||'已複製'),fall);else fall()}catch(e){fall()}}
 const ed=(on,a)=>on?` contenteditable="plaintext-only" data-edit="${a}" spellcheck="false"`:'';
-const IGI={heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',cmt:'<path d="M20 12a8 8 0 1 1-3.3-6.5L21 4l-1 4.3A8 8 0 0 1 20 12z"/>',snd:'<path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M10 13l5-5"/>',save:'<path d="M6 3h12v18l-6-4-6 4z"/>',like:'<path d="M7 11v9H4v-9zM7 11l4-8a2 2 0 0 1 2 2v4h5.5a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.3 20H7"/>'};
+const IGI={heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',cmt:'<path d="M19.2 15.6A8 8 0 1 0 15.6 19.2L20.6 20.6z"/>',snd:'<path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M10 13l5-5"/>',save:'<path d="M6 3h12v18l-6-4-6 4z"/>',like:'<path d="M7 11v9H4v-9zM7 11l4-8a2 2 0 0 1 2 2v4h5.5a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.3 20H7"/>'};
 const ii=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IGI[n]}</svg>`;
 /* a post drawn the way each platform shows it; edit=true makes the text tap-to-edit */
 function mockHTML(e,edit){const ps=e.photos.length?e.photos:[7],PI=e.real?pimg:scene,parts=e.parts||[],caps=e.caps,f=e.format,tags=e.words||[];
@@ -1221,7 +1247,7 @@ gen:()=>{const ps=S.photos.length?S.photos:[7];return `<div class="gen"><div cla
  <p class="genmsg" id="genmsg" aria-live="polite"><span>排好你挑的照片⋯</span></p></div>`},
 page:()=>{const e=entry(),f=FORMATS.find(x=>x.id===e.format),tr=e.music!=null?TRACKS[e.music]:null,fromLib=S.pageFrom==='lib',editable=!S.view;
  const raw=S.view?(LIBRAW[S.view.id]||[]).map(([src,t])=>({src,t})):rawParts();
- return `${hdr(fromLib?'回顧':'預覽')}<div class="body">
+ return `${hdr(fromLib?'回顧':'預覽')}${fromLib?'':stepper('page')}<div class="body">
  ${fromLib?`<h2 class="pt">${esc(e.title)}</h2><p class="meta" style="margin:0 0 10px">${f.n}・${e.range}${e.via?`・${e.via}`:''}</p>`:`<p class="pvnote">${I('pen','style="width:16px;height:16px"')}這是發到「${f.n}」的樣子，點文字就能直接改。</p>`}
  ${e.published.length?`<div class="pubs" style="margin:0 0 12px">${e.published.map(id=>`<span>已發佈・${FORMATS.find(x=>x.id===id).n}</span>`).join('')}</div>`:''}
  <div class="mock">${mockHTML(e,editable)}</div>
@@ -1254,21 +1280,22 @@ recap:()=>{const total=MCOUNT.reduce((a,b)=>a+b,0)+(S.saved?1:0);const study=LIB
  <div class="rs" key="${i}"><div class="tap"><button data-act="rprev" aria-label="上一頁"></button><button data-act="rnext" aria-label="下一頁"></button></div>${body}</div>
  <div class="rfoot"><button class="w" data-act="toast" data-v="已分享到限動">${I('share')}分享</button><button class="o" data-act="${i===4?'back':'rnext'}">${i===4?'回到 Library':'下一頁'}</button></div></div>`}
 ,layout:()=>{const dg=k=>k==='A'?`<span class="lay"><span class="g3"><i></i><i></i><i></i></span><span class="ln"></span><span class="ln"></span><span class="ln s"></span></span>`:k==='B'?`<span class="lay"><span class="c3"><span><i></i><b></b><b></b></span><span><i></i><b></b><b></b></span><span><i></i><b></b><b></b></span></span></span>`:`<span class="lay"><span class="c3"><span class="hl"><i></i><b></b><b></b><b></b></span><span><i></i><b></b></span><span><i></i><b></b></span></span></span>`;
- return `${hdr('圖文配法',stepTag('layout'))}<div class="body"><h2 class="q st" style="--i:0;margin-top:8px">照片和文字，要怎麼搭配？</h2><p class="hint st" style="--i:1">${fmt().n}會放 ${S.photos.length||'很多'} 張照片。先決定文字要怎麼對上照片，下一步的整理會照這個方式來。</p>
+ return `${hdr('圖文配法')}${stepper('layout')}<div class="body"><h2 class="q st" style="--i:0;margin-top:8px">照片和文字，要怎麼搭配？</h2><p class="hint st" style="--i:1">${fmt().n}會放 ${S.photos.length||'很多'} 張照片。先決定文字要怎麼對上照片，下一步的整理會照這個方式來。</p>
  ${LAYOUTS.map(([k,t,s],i)=>`<button class="opt st ${S.layout===k?'on':''}" style="--i:${i+2}" data-act="setLayout" data-v="${k}" aria-pressed="${S.layout===k}">${dg(k)}<span class="grow"><strong>${'ABC'.indexOf(k)+1}. ${t}</strong><small>${s}</small></span><span class="rd"></span></button>`).join('')}</div>
  <div class="foot"><button class="btn" data-act="setupNext" ${S.layout?'':'disabled'}>下一步</button></div>`},
-method:()=>`${hdr('整理方式',stepTag('method'))}<div class="body"><h2 class="q st" style="--i:0;margin-top:8px">記錄好了，要怎麼變成貼文？</h2><p class="hint st" style="--i:1">選一種方式，下面寫了選了之後會發生什麼。之後還可以回來換。</p>
+method:()=>`${hdr('整理方式')}${stepper('method')}<div class="body"><h2 class="q st" style="--i:0;margin-top:8px">記錄好了，要怎麼變成貼文？</h2><p class="hint st" style="--i:1">選一種方式，下面寫了選了之後會發生什麼。之後還可以回來換。</p>
  ${METH.map(([k,t,ic,s],i)=>`<button class="opt meth st ${S.method===k?'on':''}" style="--i:${i+2}" data-act="setMethod" data-v="${k}" aria-pressed="${S.method===k}"><span class="ico">${I(ic)}</span><span class="grow"><strong>${t}</strong><small>${s}</small></span><span class="rd"></span></button>`).join('')}
  <p class="fine st" style="--i:6;text-align:left;margin-top:6px">不管選哪一種，最後的文字都由你決定。</p></div>
  <div class="foot"><button class="btn" data-act="setupNext" ${S.method?'':'disabled'}>下一步</button></div>`,
-extra:()=>`${hdr('補充要求',stepTag('extra'))}<div class="body"><h2 class="q st" style="--i:0;margin-top:8px">對 AI 有什麼要求嗎？</h2><p class="hint st" style="--i:1">都會寫進指令裡。不需要的話，直接下一步。</p>
- <p class="lbl st" style="--i:2">想要的風格（選一個）</p><div class="chips st" style="--i:3;margin-top:0">${STYLES.map(s=>`<button class="chip ${S.style===s?'on':''}" data-act="setStyle" data-v="${s}" aria-pressed="${S.style===s}">${S.style===s?I('check','style="width:15px;height:15px"'):''}${s}</button>`).join('')}</div>
- <p class="lbl st" style="--i:4">其他要求（選填）</p><div class="field st" style="--i:5"><textarea rows="4" data-bind="extra" aria-label="其他要求" placeholder="例如：幫我強調我學到的東西／不要提到 XXX 的名字" style="padding-right:16px">${esc(S.extra)}</textarea></div></div>
+extra:()=>`${hdr('補充要求')}${stepper('extra')}<div class="body"><h2 class="q st" style="--i:0;margin-top:8px">對 AI 有什麼要求嗎？</h2><p class="hint st" style="--i:1">都會寫進指令裡。不需要的話，直接下一步。</p>
+ <p class="lbl st" style="--i:2">想要的風格（選一個）</p><div class="chips st" style="--i:3;margin-top:0">${STYLES.map(([k,n])=>`<button class="chip ${S.style===k?'on':''} ${k==='custom'?'dash':''}" data-act="setStyle" data-v="${k}" aria-pressed="${S.style===k}">${S.style===k?I('check','style="width:15px;height:15px"'):k==='custom'?I('pen','style="width:14px;height:14px"'):''}${n}</button>`).join('')}</div>
+ ${(()=>{const s=STYLES.find(x=>x[0]===S.style)||STYLES[0];return s[0]==='custom'?`<div class="field st" style="--i:4;margin-top:12px"><input class="tx" data-bind="styleCustom" value="${esc(S.styleCustom)}" placeholder="例如：像跟好朋友聊天、帶一點感性" aria-label="自己填寫風格" style="padding-right:16px"></div><p class="stex">AI 會照你寫的感覺來整理。</p>`:`<div class="stex st" style="--i:4" key="${s[0]}"><small>${s[2]}・可能會像這樣</small><p>「${s[3]}」</p></div>`})()}
+ <p class="lbl st" style="--i:5">其他要求（選填）</p><div class="field st" style="--i:6"><textarea rows="4" data-bind="extra" aria-label="其他要求" placeholder="例如：幫我強調我學到的東西／不要提到 XXX 的名字" style="padding-right:16px">${esc(S.extra)}</textarea></div></div>
  <div class="foot"><button class="btn" data-act="setupNext">產生指令</button></div>`,
-prompt:()=>{const dir=S.method==='dir';return `${hdr('複製指令',stepTag('prompt'))}<div class="body"><h2 class="q st" style="--i:0;margin-top:8px">把這段指令，貼給 AI</h2><p class="hint st" style="--i:1">${dir?'這段指令只請 AI 給建議，不會幫你寫成文章。':'這段指令請 AI 用貼近你原話的方式整理，不加你沒說過的事。'}</p>
+prompt:()=>{const dir=S.method==='dir';return `${hdr('複製指令')}${stepper('prompt')}<div class="body"><h2 class="q st" style="--i:0;margin-top:8px">把這段指令，貼給 AI</h2><p class="hint st" style="--i:1">${dir?'這段指令只請 AI 給建議，不會幫你寫成文章。':'這段指令請 AI 用貼近你原話的方式整理，不加你沒說過的事。'}</p>
  <ol class="how st" style="--i:2"><li>按「複製指令」</li><li>貼到 ChatGPT、Gemini 等 AI 工具</li><li>拿到回覆後，回來${dir?'參考建議自己寫':'把結果貼上'}</li></ol>
  <div class="pbox st" style="--i:3"><textarea id="ptext" readonly rows="12" aria-label="給 AI 的指令">${esc(buildPrompt())}</textarea></div>
- <button class="btn ghost st" style="--i:4;width:100%;flex:none;margin-top:12px" data-act="copyPrompt">${I('share','style="width:18px;height:18px"')}複製指令</button></div>
+ <button class="btn ghost st" style="--i:4;width:100%;flex:none;margin-top:12px" data-act="copyPrompt">${I('copy','style="width:18px;height:18px"')}複製指令</button></div>
  <div class="foot"><button class="btn" data-act="setupNext">${dir?'我拿到建議了，開始寫':'我拿到 AI 的回覆了'}</button></div>`},
 compose:()=>{const m=S.method,per=usePer(),ps=S.photos;
  const mats=rawParts(),matsH=(ix,op)=>`<details class="fold st" style="--i:${ix}" ${op?'open':''} data-fold="mats"><summary>${I('book','style="width:18px;height:18px"')}我的素材<small>${mats.length+(S.words.length?1:0)} 則</small></summary><div class="mats">${mats.map((x,k)=>`<div class="mat"><small>${esc(x.src)}</small><p>${esc(x.t)}</p><button class="lnk" data-act="copyMat" data-k="${k}">複製</button></div>`).join('')}${S.words.length?`<div class="mat"><small>問題引導・形容詞</small><p>${S.words.map(esc).join('、')}</p></div>`:''}</div></details>`;
@@ -1278,11 +1305,12 @@ compose:()=>{const m=S.method,per=usePer(),ps=S.photos;
  if(!per)area=box('all',S.post.all,hasLayout()?'全部照片的文字':'貼文文字',null,m==='ai'?'把 AI 給你的結果貼在這裡⋯':'從這裡開始寫，一段一行⋯');
  else area=(m==='ai'?`<div class="paste"><textarea rows="4" id="bulk" placeholder="把 AI 的整段回覆貼在這裡，再按「依照片分好」"></textarea><button class="btn ghost" style="width:100%;margin-top:8px" data-act="splitBulk">依照片分好</button></div><p class="lbl" style="margin-top:18px">每張照片的文字</p>`:'')+ps.map((p,i)=>S.layout==='C'&&i===0?box('sum',S.post.sum,'第 1 張・整篇的總結',p,'這一段放在第一張照片下面⋯'):box('per:'+p,S.post.per[p]||'',`第 ${i+1} 張・${PH[p]}`,p,'這張照片想說的話⋯')).join('');
  const h={ai:['把 AI 的結果貼進來','貼上後可以直接改。讀起來不像你說的話，就改回你的說法。'],dir:['參考建議，寫下你的貼文','素材都是你自己記下的話，可以一句一句複製過來再接起來。'],self:['看著你的素材，寫下你的貼文','素材原封不動列在下面，可以一句一句複製過來再接起來。']}[m]||['寫下你的貼文',''];
- return `${hdr('完成文字')}<div class="body"><h2 class="q st" style="--i:0;margin-top:8px">${h[0]}</h2><p class="hint st" style="--i:1">${h[1]}</p>
- ${tips}${m==='ai'?'':matsH(3,S.matsOpen)}<div class="st" style="--i:4">${area}</div>
+ const pr=isAI()?`<details class="fold st" style="--i:2" data-fold="pr"><summary>${I('copy','style="width:18px;height:18px"')}給 AI 的指令<small>可以再複製一次</small></summary><textarea readonly rows="7" id="ptext">${esc(buildPrompt())}</textarea><p style="margin:0;padding:0 14px 10px;text-align:right"><button class="lnk" data-act="copyPrompt">複製指令</button></p></details>`:'';
+ return `${hdr('完成文字')}${stepper('compose')}<div class="body"><h2 class="q st" style="--i:0;margin-top:8px">${h[0]}</h2><p class="hint st" style="--i:1">${h[1]}</p>
+ ${pr}${tips}${m==='ai'?'':matsH(3,S.matsOpen)}<div class="st" style="--i:4">${area}</div>
  ${m==='ai'?`<div style="margin-top:16px">${matsH(5,S.matsOpenAI)}</div>`:''}
  <p style="margin:16px 0 0;text-align:center"><button class="lnk mute" data-act="go" data-to="method">調整整理方式</button></p></div>
- <div class="foot"><button class="btn" id="next" data-act="composeDone" ${hasText()?'':'disabled'}>完成，看預覽</button></div>`},
+ <div class="foot"><button class="skip" data-act="back">上一步</button><button class="btn" id="next" data-act="composeDone" ${hasText()?'':'disabled'}>完成，看預覽</button></div>`},
 };
 
 /* rendering + motion */
@@ -1313,7 +1341,7 @@ const LOG={t0:Date.now(),ev:[]};let TAPS=[];
 const LOGX=(type,d='')=>LOG.ev.push({t:Date.now()-LOG.t0,type,d});
 const mmss=ms=>{const s2=Math.round(ms/1000);return `${Math.floor(s2/60)}:${String(s2%60).padStart(2,'0')}`};
 function logText(){const ev=LOG.ev,cnt=k=>ev.filter(x=>x.type===k).length,end=ev.find(x=>x.type==='published'),tm=methodStats().filter(m=>m.n).map(m=>`${m.t}（${m.n} 段）`);
- const L=[`Recapp 使用者測試紀錄`,`總時間：${mmss((ev.find(x=>x.type==='finish')||ev[ev.length-1]||{t:0}).t)}`,`發佈完成：${end?`${mmss(end.t)}（${end.d}）`:'未完成'}`,`返回次數：${cnt('back')}`,`幫我挑：開 ${cnt('pickHelp')} 次，套用 ${cnt('pickApply')} 次，在建議裡調整 ${cnt('pickReorder')+cnt('pickEdit')} 次`,`放大預覽：${cnt('lightbox')} 次`,`拖曳排序：${cnt('reorder')} 次`,`語音輸入：${cnt('mic')} 次`,`選的照片（依順序）：${S.photos.map(i=>PH[i]).join('、')||'無'}`,`用到的文字方法：${tm.join('、')||'無'}`,`圖文配法：${hasLayout()&&S.layout?LAYOUTS.find(x=>x[0]===S.layout)[1]:'—'}`,`整理方式：${S.method?METH.find(x=>x[0]===S.method)[1]:'—'}`,`複製指令：${cnt('copyPrompt')} 次`,`預覽：${cnt('preview')} 次`,`預覽頁直接改字：${S.edited?'有':'沒有'}`,`標題：${S.title||'—'}`,`日期：${range()}`,'',`畫面順序：`];
+ const L=[`Recapp 使用者測試紀錄`,`總時間：${mmss((ev.find(x=>x.type==='finish')||ev[ev.length-1]||{t:0}).t)}`,`發佈完成：${end?`${mmss(end.t)}（${end.d}）`:'未完成'}`,`返回次數：${cnt('back')}`,`幫我挑：開 ${cnt('pickHelp')} 次，套用 ${cnt('pickApply')} 次，在建議裡調整 ${cnt('pickReorder')+cnt('pickEdit')} 次`,`放大預覽：${cnt('lightbox')} 次`,`拖曳排序：${cnt('reorder')} 次`,`語音輸入：${cnt('mic')} 次`,`選的照片（依順序）：${S.photos.map(i=>PH[i]).join('、')||'無'}`,`用到的文字方法：${tm.join('、')||'無'}`,`圖文配法：${hasLayout()&&S.layout?LAYOUTS.find(x=>x[0]===S.layout)[1]:'—'}`,`整理方式：${S.method?METH.find(x=>x[0]===S.method)[1]:'—'}`,`風格：${isAI()?styleText():'—'}`,`複製指令：${cnt('copyPrompt')} 次`,`預覽：${cnt('preview')} 次`,`預覽頁直接改字：${S.edited?'有':'沒有'}`,`標題：${S.title||'—'}`,`日期：${range()}`,'',`畫面順序：`];
  ev.filter(x=>['screen','back','pickHelp','pickApply','lightbox','reorder','mic','published','finish','start','layout','method','copyPrompt','preview','tutorial'].includes(x.type)).forEach(x=>L.push(`${mmss(x.t)}  ${{screen:'畫面',back:'返回',pickHelp:'開幫我挑',pickApply:'套用建議',lightbox:'放大預覽',reorder:'拖曳排序',mic:'語音輸入',published:'發佈',finish:'結束任務',start:'開始任務',layout:'選圖文配法',method:'選整理方式',copyPrompt:'複製指令',preview:'預覽',tutorial:'教學'}[x.type]} ${x.d}`));return L.join('\n')}
 function openLog(){const sc=document.createElement('div');sc.className='scrim';sc.dataset.act='micCancel';const sh=document.createElement('div');sh.className='sheet';sh.setAttribute('role','dialog');sh.setAttribute('aria-label','主持人紀錄');
  sh.innerHTML=`<div class="grab"></div><h3>主持人紀錄</h3><p class="sub">這次操作的時間、路徑和用到的功能。</p><textarea id="logta" readonly rows="14" style="font-size:12px;line-height:1.6;padding:12px">${esc(logText())}</textarea><div style="display:flex;gap:10px;margin-top:12px"><button class="btn ghost" data-act="restart">重新開始測試</button><button class="btn" data-act="copyLog">複製紀錄</button></div>`;phone.append(sc,sh)}
@@ -1380,7 +1408,7 @@ function bindOrder(){const ord=curEl&&curEl.querySelector('#ord');if(!ord)return
  ord.addEventListener('keydown',ev=>{const it=ev.target.closest('.oi');if(!it||!['ArrowLeft','ArrowRight'].includes(ev.key))return;const from=+it.dataset.i,to=from+(ev.key==='ArrowRight'?1:-1);if(to<0||to>=S.photos.length)return;const [p]=S.photos.splice(from,1);S.photos.splice(to,0,p);refresh();curEl.querySelector(`.oi[data-i="${to}"]`)?.focus()})}
 /* transcription (simulated: the preview frame blocks the microphone) */
 let micT=[];function getF(f){return f==='title'?S.title:f==='recall'?S.recall[S.ri]:f==='guide'?S.g[S.gi]:f==='write'?S.write:f==='chat'?S.chatInput:''}
-function setF(f,v){if(f==='title')S.title=v;if(f==='recall')S.recall[S.ri]=v;if(f==='guide')S.g[S.gi]=v;if(f==='write')S.write=v;if(f==='chat')S.chatInput=v;if(f==='linkInput')S.linkInput=v;if(f==='extra')S.extra=v;if(f==='aiTips')S.aiTips=v}
+function setF(f,v){if(f==='title')S.title=v;if(f==='recall')S.recall[S.ri]=v;if(f==='guide')S.g[S.gi]=v;if(f==='write')S.write=v;if(f==='chat')S.chatInput=v;if(f==='linkInput')S.linkInput=v;if(f==='extra')S.extra=v;if(f==='styleCustom')S.styleCustom=v;if(f==='aiTips')S.aiTips=v}
 function sample(f){const a=SAY[f];if(f==='recall')return a[S.ri]||a[0];if(f==='guide')return a[S.gi];if(f==='chat')return a[Math.min(2,S.chat.filter(m=>m.u).length)];return a[0]}
 function openMic(f){LOGX('mic',{title:'標題',recall:'看照片回想',guide:'問題引導',chat:'聊一聊',write:'直接寫'}[f]||f);const text=sample(f);const sc=document.createElement('div');sc.className='scrim';sc.dataset.act='micCancel';const sh=document.createElement('div');sh.className='sheet';sh.setAttribute('role','dialog');sh.setAttribute('aria-label','語音輸入');
  sh.innerHTML=`<div class="grab"></div><div class="mic-top"><span class="rec" id="rec"></span><span id="mst">聆聽中⋯</span><time id="mtm">0:00</time></div><div class="wave" id="wave">${'<i></i>'.repeat(30)}</div><p class="tr" aria-live="polite"><span id="trc"></span><span class="itm" id="tri"></span><span class="caret" id="crt"></span></p><p class="mnote">說完後按「放進文字框」，之後還能再改。</p><div style="display:flex;gap:10px"><button class="btn ghost" data-act="micCancel">取消</button><button class="btn" id="mok" data-act="micInsert" data-field="${f}" disabled>放進文字框</button></div>`;
@@ -1442,7 +1470,7 @@ const ACT={
  intro:()=>Intro.play(),
  setLayout:e=>{S.layout=e.dataset.v;LOGX('layout',LAYOUTS.find(x=>x[0]===S.layout)[1]);refresh()},
  setMethod:e=>{S.method=e.dataset.v;LOGX('method',METH.find(x=>x[0]===S.method)[1]);refresh()},
- setStyle:e=>{S.style=S.style===e.dataset.v?'':e.dataset.v;refresh()},
+ setStyle:e=>{S.style=e.dataset.v;LOGX('style',(STYLES.find(x=>x[0]===S.style)||[])[1]);refresh();if(S.style==='custom')curEl.querySelector('input[data-bind=styleCustom]')?.focus()},
  setupStart:()=>{LOGX('recordDone');show(setupSteps()[0],1)},
  setupNext:()=>show(nextOf(S.cur),1),
  copyPrompt:()=>{LOGX('copyPrompt');copyText(buildPrompt(),'已複製指令，貼到 AI 工具吧')},
