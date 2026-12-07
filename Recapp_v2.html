@@ -825,6 +825,47 @@ figcaption:empty::before{content:"點這裡寫這張照片的文字";color:var(-
 .tutf{display:flex;flex-direction:column;gap:18px}.tutf .btn{flex:1}
 .tutd{display:flex;gap:6px;justify-content:center}.tutd i{width:8px;height:8px;border-radius:999px;background:var(--line);transition:all .3s}.tutd i.on{width:24px;background:var(--ink)}
 .setrow[data-act]{cursor:pointer}
+/* tutorial walk-through */
+.tut{padding:16px 20px 24px;gap:10px}
+.tstage{flex:1;min-height:0;display:grid;place-items:center;animation:rise .45s var(--ease) both}
+.tphone{position:relative;width:212px;height:100%;max-height:410px;aspect-ratio:212/410;border:7px solid #1C1B2E;border-radius:30px;background:var(--surface);overflow:hidden;font-size:9.5px;display:flex;flex-direction:column;box-shadow:0 24px 40px -24px rgba(28,27,46,.55);letter-spacing:.02em;line-height:1.5}
+.tphone img.sc{width:100%;height:100%;object-fit:cover;display:block}
+.tm-pad{padding:6px 12px;flex:1;display:flex;flex-direction:column;gap:7px;overflow:hidden}
+.tm-top{display:grid;grid-template-columns:30px 1fr 60px;align-items:center;padding:12px 8px 2px;font-size:1.1em;text-align:center}.tm-top>span:first-child{font-size:1.6em;text-align:left;color:var(--muted)}.tm-top em{font-style:normal;font-size:.85em;color:var(--muted);justify-self:end}
+.tm-top em.pill{border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--ink);font-weight:700;background:var(--raised)}
+.tm-seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:2px 12px 4px}.tm-seg i{height:3px;border-radius:9px;background:var(--line)}.tm-seg i.on{background:var(--ink)}
+.tm-brand{display:flex;align-items:center;gap:5px;margin-top:10px;font:700 1.4em var(--brand)}.tm-brand i{font-style:normal;color:var(--coral)}
+.tm-h1{font-size:1.9em;font-weight:700;margin-top:4px}.tm-sub{color:var(--muted)}
+.tm-hero{height:72px;border-radius:12px;background:var(--alt);display:flex;gap:8px;align-items:center;justify-content:center}.tm-hero img.sc{width:52px;height:42px;border-radius:6px;transform:rotate(-4deg)}.tm-hero img.sc+img.sc{transform:rotate(5deg)}
+.tm-btn{height:3.4em;border-radius:999px;background:var(--ink);color:var(--surface);display:grid;place-items:center;font-weight:700;flex:none;padding:0 1em;white-space:nowrap}
+.tm-btn.cta{background:var(--coral);color:#fff}.tm-btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}.tm-btn.dis{opacity:.35}.tm-btn.sm{flex:0 0 40%}.tm-btn.sm2{flex:1}
+.tm-pad>.tm-btn.cta{height:4em;font-size:1.15em}
+.tm-card{border-radius:10px;padding:9px;font-weight:700}.tm-card.sun{background:var(--sun);color:#1C1B2E}
+.tm-foot{padding:6px 12px 14px;display:flex;gap:8px;align-items:center}.tm-foot>.tm-btn:only-child{flex:1}
+.tm-q{font-size:1.4em;font-weight:700;line-height:1.4;margin-top:4px}
+.tm-tiles{display:grid;grid-template-columns:1fr 1fr;gap:6px}.tm-tiles span{border:1px solid var(--line);border-radius:9px;padding:10px 4px;text-align:center;font-weight:700;background:var(--raised)}.tm-tiles span.on{border:2px solid var(--ink)}
+.tm-link{color:var(--coral-t);text-decoration:underline;text-align:center;font-weight:700}
+.tm-cards{display:grid;grid-template-columns:1fr 1fr;gap:6px}.tm-cards span{border:1px solid var(--line);border-radius:10px;padding:26px 8px 8px;font-weight:700;background:var(--raised);font-size:1.1em}.tm-cards span.wide{grid-column:1/-1}.tm-cards small{display:block;font-size:.75em;color:var(--muted);font-weight:500}
+.tm-pv{height:96px;border-radius:9px;overflow:hidden;flex:none}
+.tm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}.tm-grid span{position:relative;aspect-ratio:1;border-radius:4px;overflow:hidden}.tm-grid b{position:absolute;top:3px;right:3px;width:14px;height:14px;border-radius:50%;background:var(--coral);color:#fff;font-size:.8em;display:grid;place-items:center}
+.tm-cnt{flex:1;color:var(--muted);font-weight:700}
+.tm-howto{border-radius:9px;padding:7px 9px;background:color-mix(in srgb,var(--sun) 22%,var(--raised));border:1px solid color-mix(in srgb,var(--sun) 55%,transparent);font-weight:700}
+.tm-row{display:flex;gap:8px;align-items:center;border:1px solid var(--ink);border-radius:10px;padding:7px 9px;background:var(--raised);font-weight:700}.tm-row i{width:18px;height:18px;border-radius:50%;background:var(--alt);flex:none}.tm-row.done{border-color:var(--coral)}.tm-row.done i{background:var(--coral)}.tm-row small{display:block;font-weight:500;color:var(--muted);font-size:.85em}.tm-row.done small{color:var(--coral-t);font-weight:700}
+.tm-opt{display:flex;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 9px;background:var(--raised);font-weight:700}.tm-opt small{display:block;font-weight:500;color:var(--muted);font-size:.85em;line-height:1.5}.tm-opt i{width:13px;height:13px;border-radius:50%;border:1.5px solid var(--line);flex:none;margin-top:2px}.tm-opt.on{border:2px solid var(--ink)}.tm-opt.on i{border-color:var(--ink);background:radial-gradient(var(--ink) 45%,transparent 50%)}
+.tm-prompt{background:var(--alt);border-radius:9px;padding:8px;font-size:.92em;line-height:1.6;color:var(--muted)}
+.tm-ig{background:#fff;color:#111;border:1px solid var(--line);border-radius:10px;overflow:hidden}.tm-igh{display:flex;align-items:center;gap:5px;padding:6px;font-size:.95em}.tm-igp{aspect-ratio:1}.tm-ig p{margin:6px;line-height:1.55}
+.tphone .hl{position:relative;box-shadow:0 0 0 2px var(--coral),0 0 0 6px color-mix(in srgb,var(--coral) 25%,transparent);animation:tpulse 1.6s ease-in-out infinite .6s;border-radius:9px}
+.tphone .tm-btn.hl{border-radius:999px}.tphone .tm-top em.hl{border-radius:999px}
+@keyframes tpulse{50%{box-shadow:0 0 0 2px var(--coral),0 0 0 10px color-mix(in srgb,var(--coral) 8%,transparent)}}
+.tfinger{position:absolute;left:50%;top:110%;width:26px;height:26px;margin:-4px 0 0 -6px;pointer-events:none;z-index:5;opacity:0}
+.tfinger::before{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(28,27,46,.55);border:2px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.tfinger i{position:absolute;inset:0;border-radius:50%;border:2px solid var(--coral);opacity:0}
+.tfinger.go{animation:fin 1.1s var(--ease) both}.tfinger.go i{animation:rip 1.4s ease-out .9s infinite}
+@keyframes fin{0%{opacity:0;transform:translate(40px,60px)}60%{opacity:1;transform:none}75%{transform:scale(.82)}100%{opacity:1;transform:none}}
+@keyframes rip{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(2.2)}}
+.tutb2{animation:rise .45s var(--ease) both .08s;min-height:128px}.tutb2 h2{font-size:22px;line-height:1.4;margin:0 0 6px;letter-spacing:.04em}.tutb2 p{margin:0;font-size:14.5px;line-height:1.85;color:var(--muted);letter-spacing:.03em}.tutb2 p b{color:var(--ink)}
+.tutf{gap:12px}
+@media (prefers-reduced-motion:reduce){.tfinger{display:none}}
 </style>
 </head>
 <body class="present">
@@ -998,15 +1039,31 @@ function openPreview(fid,mode){const sc=document.createElement('div');sc.classNa
   <div class="pvbox">${mockHTML(e,false)}</div><p class="sub" style="margin:10px 0 0">${ADAPT[id]||''}</p><button class="btn" style="width:100%;margin-top:12px" data-pvx="1">關閉</button>`;
   bindCar(sh,null,'A',e.photos);sh.querySelector('[data-pvx]').onclick=close;sh.querySelectorAll('[data-pv]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();draw(b.dataset.pv)})};
  draw(fid);phone.append(sc,sh)}
-/* first-run tutorial */
-const TUT=[['img','選照片，排出順序','點照片就會選取，數字是發佈的順序。選不出來的時候，按「幫我挑」。'],['chat','用習慣的方式，記下零碎的話','看照片回想、聊一聊、問題引導，或直接寫。不用寫得完整，一句也可以。'],['spark','決定怎麼變成貼文','<b>請 AI 貼近原話整合</b>：複製指令給 AI，再把結果貼回來。<br><b>請 AI 給寫作方向</b>：AI 只給建議，你自己寫。<br><b>自己寫</b>：看著自己的素材完成。'],['check','預覽、修改，然後發佈','會用 IG、FB、Medium 的樣子讓你先看。點文字就能直接改，滿意了再發佈。']];
+/* first-run tutorial: a short walk through the real screens */
+const tm={
+ bar:(n)=>`<div class="tm-seg">${[1,2,3,4].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div>`,
+ top:(t,r='')=>`<div class="tm-top"><span>‹</span><b>${t}</b><span>${r}</span></div>`,
+ btn:(t,cls='')=>`<div class="tm-btn ${cls}">${t}</div>`};
+const TUT=[
+ {t:'從首頁開始',s:'按「開始新的整理」，就會一次只問一題，陪你從頭整理一次。',scr:()=>`<div class="tm-pad"><div class="tm-brand">${cap(16)}<b>Re<i>cap</i>p</b></div><div class="tm-h1">嗨，小安</div><div class="tm-sub">今天想把哪一段日子，整理成文章？</div><div class="tm-hero">${pimg('L07')}${pimg('L20')}</div>${tm.btn('開始新的整理','cta hl')}<div class="tm-card sun">你的 2026 年度回顧準備好了</div></div>`},
+ {t:'先回答四個小問題',s:'想整理什麼事、要發到哪裡、哪一段時間、手邊有什麼素材。選了 IG 或 FB 貼文，之後會多問照片和文字怎麼搭配。',scr:()=>`${tm.top('','')}${tm.bar(2)}<div class="tm-pad"><div class="tm-q">你最後想輸出的形式是什麼？</div><div class="tm-tiles">${['IG 貼文','IG 限動','FB 貼文','Medium 文章','電子報','個人 Library'].map((x,i)=>`<span class="${i?'':'on hl'}">${x}</span>`).join('')}</div><div class="tm-link">預覽「IG 貼文」會長什麼樣子</div></div><div class="tm-foot">${tm.btn('下一步')}</div>`},
+ {t:'照片、文字、音樂，一項一項來',s:'整理清單把工作拆成三塊，中途離開也會自動儲存。先從照片開始吧。',scr:()=>`${tm.top('整理清單','<em>已自動儲存</em>')}<div class="tm-pad"><div class="tm-q">你想從哪裡開始整理？</div><div class="tm-cards"><span class="hl">照片<small>點擊開始編輯</small></span><span>文字<small>點擊開始編輯</small></span><span class="wide">音樂<small>可以之後再補</small></span></div></div><div class="tm-foot">${tm.btn('產生完整的一頁','dis')}</div>`},
+ {t:'選照片，排出順序',s:'點照片就會選取，數字是發佈的順序，可以拖曳調整。選不出來，就按右上的「幫我挑」。',scr:()=>`${tm.top('照片','<em class="pill hl">幫我挑</em>')}<div class="tm-pad"><div class="tm-pv">${pimg(7)}</div><div class="tm-grid">${[25,19,16,15,11,20,3,0,12].map((p,i)=>`<span>${pimg(p)}${i<5?`<b>${i+1}</b>`:''}</span>`).join('')}</div></div><div class="tm-foot"><span class="tm-cnt">已選 5 張</span>${tm.btn('完成','sm')}</div>`},
+ {t:'用習慣的方式，記下零碎的話',s:'看照片回想、聊一聊、問題引導，或直接寫，可以混著用，一句也可以。記完按下方按鈕，決定怎麼變成貼文。',scr:()=>`${tm.top('文字')}<div class="tm-pad"><div class="tm-howto">記完之後，可以選擇怎麼變成貼文</div>${[['看照片回想','已收進 3 段',1],['聊一聊','已收進 2 段',1],['問題引導','用選的回答幾個小問題',0],['直接寫','已經有想法，直接寫下來',0]].map(([a,b,d])=>`<div class="tm-row ${d?'done':''}"><i></i><span>${a}<small>${b}</small></span></div>`).join('')}</div><div class="tm-foot">${tm.btn('完成記錄，選擇整理方式','cta hl')}</div>`},
+ {t:'決定怎麼變成貼文',s:'<b>請 AI 貼近原話整合</b>：拿指令問 AI，再把結果貼回來。<br><b>請 AI 給寫作方向</b>：AI 只給建議，你自己寫。<br><b>自己寫</b>：看著記下的素材自己完成。',scr:()=>`${tm.top('整理方式','<em>第 2 步</em>')}<div class="tm-pad"><div class="tm-q">記好了，要怎麼變成貼文？</div>${[['請 AI 貼近原話整合','複製指令到 ChatGPT，AI 用貼近你原話的方式統整，再貼回來。'],['請 AI 給寫作方向','AI 只給開頭和段落的建議，最後由你寫。'],['自己寫','記下的內容原封不動列出來，讓你參照自己寫。']].map(([a,b],i)=>`<div class="tm-opt ${i?'':'on hl'}"><span>${a}<small>${b}</small></span><i></i></div>`).join('')}</div><div class="tm-foot">${tm.btn('下一步')}</div>`},
+ {t:'複製指令，或直接自己寫',s:'選 AI 的話，Recapp 會把你的原話和要求寫成一段指令，按「複製指令」貼給 AI。拿到回覆後回來貼上；自己寫的人，會看到所有素材。',scr:()=>`${tm.top('複製指令','<em>第 4 步</em>')}<div class="tm-pad"><div class="tm-q">把這段指令，貼給 AI</div><div class="tm-prompt">以下是我回顧「暑假去美國打工度假的兩個月」時零碎記下的文字。請幫我整理成一篇「IG 貼文」。<br>- 盡量保留我的用詞和語氣⋯<br>- 不要加入我沒提到的事⋯<br>- 風格：溫暖</div>${tm.btn('複製指令','ghost hl')}</div><div class="tm-foot">${tm.btn('我拿到 AI 的回覆了')}</div>`},
+ {t:'預覽、點字修改，然後發佈',s:'會用 IG、FB、Medium 的樣子讓你先看。點文字就能直接改，滿意了再發佈，也會存進 Library。',scr:()=>`${tm.top('預覽')}<div class="tm-pad"><div class="tm-ig"><div class="tm-igh">${avatar(14)}<b>xiaoan.days</b></div><div class="tm-igp">${pimg(25)}</div><p class="hl">第一天上班，帽子太大，我緊張到點單講錯三次。</p></div></div><div class="tm-foot">${tm.btn('存進 Library','ghost sm2')}${tm.btn('發佈⋯','cta sm2')}</div>`}];
 function openTut(){if(phone.querySelector('.tut'))return;LOGX('tutorial','開啟');let k=0;const el=document.createElement('div');el.className='tut';el.setAttribute('role','dialog');el.setAttribute('aria-label','使用教學');
  const end=how=>{try{localStorage.setItem('recapp-tut2','1')}catch(e){}LOGX('tutorial',how);el.classList.add('out');setTimeout(()=>el.remove(),300)};
- const draw=()=>{const [ic,t,s]=TUT[k],last=k===TUT.length-1;el.innerHTML=`<div class="tutt"><span class="tutn">${k+1} / ${TUT.length}</span><button class="lnk mute" data-t="skip">略過</button></div>
-  <div class="tutb" key="${k}"><div class="tutic">${I(ic)}</div><h2>${t}</h2><p>${s}</p></div>
-  <div class="tutf"><span class="tutd">${TUT.map((_,j)=>`<i class="${j===k?'on':''}"></i>`).join('')}</span><div style="display:flex;gap:10px">${k?'<button class="btn ghost" data-t="prev" style="flex:0 0 110px">上一步</button>':''}<button class="btn ${last?'cta':''}" data-t="next">${last?'開始使用':'下一步'}</button></div></div>`};
+ const point=()=>{const fr=el.querySelector('.tphone'),h=fr&&fr.querySelector('.hl'),f=el.querySelector('.tfinger');if(!h||!f)return;const a=fr.getBoundingClientRect(),b=h.getBoundingClientRect(),z=a.width/fr.offsetWidth||1;f.style.left=((b.left-a.left)/z+(b.width/z)*.6)+'px';f.style.top=((b.top-a.top)/z+(b.height/z)*.55)+'px';f.classList.remove('go');void f.offsetWidth;f.classList.add('go')};
+ const draw=()=>{const st=TUT[k],last=k===TUT.length-1;el.innerHTML=`<div class="tutt"><span class="tutn">${k+1} / ${TUT.length}・陪你走一次</span><button class="lnk mute" data-t="skip">略過</button></div>
+  <div class="tstage" key="${k}"><div class="tphone">${st.scr()}<span class="tfinger" aria-hidden="true"><i></i></span></div></div>
+  <div class="tutb2" key="${k}"><h2>${st.t}</h2><p>${st.s}</p></div>
+  <div class="tutf"><span class="tutd">${TUT.map((_,j)=>`<i class="${j===k?'on':''}"></i>`).join('')}</span><div style="display:flex;gap:10px">${k?'<button class="btn ghost" data-t="prev" style="flex:0 0 110px">上一步</button>':''}<button class="btn ${last?'cta':''}" data-t="next">${last?'開始使用':'下一步'}</button></div></div>`;
+  setTimeout(point,420)};
  el.addEventListener('click',ev=>{const b=ev.target.closest('[data-t]');if(!b)return;ev.stopPropagation();const a=b.dataset.t;if(a==='skip')return end('略過');if(a==='prev'){k=Math.max(0,k-1);draw();return}if(k<TUT.length-1){k++;draw()}else end('看完')});
- draw();phone.appendChild(el)}
+ el.addEventListener('keydown',ev=>{if(ev.key==='ArrowRight'&&k<TUT.length-1){k++;draw()}if(ev.key==='ArrowLeft'&&k>0){k--;draw()}if(ev.key==='Escape')end('略過')});
+ draw();phone.appendChild(el);el.tabIndex=-1;el.focus({preventScroll:true})}
 const LIBRAW={e01:[['看照片回想・圖書館','期末考那週每天都在圖書館，閉館音樂響才走，一整天只吃一個飯糰'],['直接寫','22 學分是我自己選的，不能怪別人'],['看照片回想・報告','第一次上台手一直抖，投影片還跳錯兩頁 = ='],['直接寫','下學期想少修一點，累了要停']],e02:[['問題引導','回家、吃很多、看書（沒看完）'],['問題引導・最想記住','巷口早餐店換老闆了，奶茶味道不一樣'],['問題引導・結尾','媽說我瘦了，其實沒有']],e03:[['聊一聊','高二就說要去台南，拖了四年'],['聊一聊','三天喝五碗牛肉湯，第二天早上六點那碗最好喝'],['聊一聊','晚上在老街聊以後要幹嘛，大家都不確定，有點安心']],e04:[['看照片回想・第一次練舞','八拍都數不好，站最後一排'],['聊一聊','每週二四練到十點，膝蓋貼滿痠痛貼布'],['看照片回想・成發','轉錯一個方向但好像沒人發現哈哈'],['聊一聊','下台大家抱在一起，值得']],e05:[['聊一聊','迎新那天學姐帶我去吃後門的鍋燒意麵'],['問題引導','選課報告失戀都找她'],['聊一聊','她說大學最可惜的是做了很多事卻沒留下來']],e06:[['直接寫','每週三咖啡廳，五個人一學期讀完一本'],['直接寫','「好的設計會讓人覺得是自己很厲害」→ 討論選課系統一小時'],['直接寫','約好暑假各做一個東西，我的還在筆記本']],e07:[['看照片回想・簽證','簽證下來在宿舍尖叫'],['看照片回想・行李箱','塞了三次才關起來，護照確認五次'],['看照片回想・機場','沒有回頭，怕自己會哭']],e08:[['直接寫','新筆記本第一頁寫每週目標'],['從手機找・備忘錄 9/18','好的訪談是讓對方說出他自己也沒想過的話'],['直接寫','期中週自習室，組員帶的洋芋片'],['從手機找・LINE 10/24','有人問美國好不好玩，我說很好，但說不出好在哪']]};
 
 const avatar=(sz)=>`<span class="av" style="width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.42)}px">${window.RECAPP_AVATAR?`<img src="${window.RECAPP_AVATAR}" alt="">`:'安'}</span>`;
@@ -1056,7 +1113,7 @@ signup:()=>`${hdr('註冊帳號')}<form class="body" data-form="signup" style="d
  <label class="agree st" style="--i:5"><input type="checkbox" id="sa" style="width:20px;height:20px;margin:2px 0 0;accent-color:#1C1B2E">我同意服務條款與隱私權政策</label>
  <button class="btn cta st" style="--i:6;flex:none;margin-top:auto">建立帳號</button></form>`,
 home:()=>`<div class="body home">
- <div class="brand st" style="--i:0" data-act="brandTap">${cap(32)}<span class="wm">Re<b>cap</b>p</span></div>
+ <div class="brand st" style="--i:0;cursor:pointer" data-act="brandTap" role="button" aria-label="Recapp，點一下重看使用教學">${cap(32)}<span class="wm">Re<b>cap</b>p</span></div>
  <h1 ${st(1)}>嗨，${esc(USER.name)}</h1><p class="lead st" style="--i:2">今天想把哪一段日子，整理成文章？</p>
  <div class="hero sm st" style="--i:3" aria-hidden="true">
   <div class="frag" style="left:20px;top:22px;--r2:-3deg">${pimg('L07')}</div>
@@ -1370,7 +1427,7 @@ const ACT={
  finish:()=>{LOGX('finish');phone.querySelectorAll('.scrim,.sheet,.conf').forEach(x=>x.remove());show('thanks',1)},
  log:()=>openLog(),
 
- brandTap:()=>{const n=Date.now();TAPS=TAPS.filter(t=>n-t<700);TAPS.push(n);if(TAPS.length>=3){TAPS=[];openLog()}},
+ brandTap:()=>{const n=Date.now();TAPS=TAPS.filter(t=>n-t<700);TAPS.push(n);clearTimeout(window.__tutT);if(TAPS.length>=3){TAPS=[];openLog();return}window.__tutT=setTimeout(()=>{if(TAPS.length&&TAPS.length<3){TAPS=[];openTut()}},450)},
  restart:()=>{location.reload()},
  copyLog:e=>{const t=logText();try{navigator.clipboard.writeText(t).then(()=>toast('已複製紀錄'),()=>selLog())}catch(err){selLog()}},
  startTask:()=>{S=fresh();S.task=true;TASK.t0=Date.now();TASK.on=true;TASK.done=false;LOG.t0=Date.now();LOG.ev=[];LOGX('start','v2');S.cur='scenario';show('home',1)},
