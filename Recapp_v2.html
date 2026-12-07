@@ -866,6 +866,19 @@ figcaption:empty::before{content:"點這裡寫這張照片的文字";color:var(-
 .tutb2{animation:rise .45s var(--ease) both .08s;min-height:128px}.tutb2 h2{font-size:22px;line-height:1.4;margin:0 0 6px;letter-spacing:.04em}.tutb2 p{margin:0;font-size:14.5px;line-height:1.85;color:var(--muted);letter-spacing:.03em}.tutb2 p b{color:var(--ink)}
 .tutf{gap:12px}
 @media (prefers-reduced-motion:reduce){.tfinger{display:none}}
+/* editable pick list */
+.pkl .pk{background:var(--surface);border-radius:12px;transition:transform .2s var(--ease);position:relative}
+.pkl .pk.drag{transition:none;z-index:2;box-shadow:0 10px 24px -10px rgba(28,27,46,.45);background:var(--raised)}
+.pkd{flex:none;width:30px;height:44px;display:flex;flex-direction:column;justify-content:center;gap:4px;align-items:center;cursor:grab;touch-action:none;border-radius:8px}
+.pkd i{width:14px;height:2px;border-radius:9px;background:var(--muted)}
+.pkd:active{cursor:grabbing;background:var(--alt)}
+.pkx{flex:none;color:var(--muted)}
+.pkadd{position:relative;border:1.5px dashed var(--line);padding:0}
+.pkadd .plus{position:absolute;right:3px;bottom:3px;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--surface);display:grid;place-items:center}.pkadd .plus svg.i{width:13px;height:13px;stroke-width:3}
+.pkl.still .sug,.still~* .sug{animation:none}
+.skipd .sug{animation:none}
+.pkl .pk .grow{min-width:0}
+.pkl .pk .grow{flex:1}
 </style>
 </head>
 <body class="present">
@@ -1300,7 +1313,7 @@ const LOG={t0:Date.now(),ev:[]};let TAPS=[];
 const LOGX=(type,d='')=>LOG.ev.push({t:Date.now()-LOG.t0,type,d});
 const mmss=ms=>{const s2=Math.round(ms/1000);return `${Math.floor(s2/60)}:${String(s2%60).padStart(2,'0')}`};
 function logText(){const ev=LOG.ev,cnt=k=>ev.filter(x=>x.type===k).length,end=ev.find(x=>x.type==='published'),tm=methodStats().filter(m=>m.n).map(m=>`${m.t}（${m.n} 段）`);
- const L=[`Recapp 使用者測試紀錄`,`總時間：${mmss((ev.find(x=>x.type==='finish')||ev[ev.length-1]||{t:0}).t)}`,`發佈完成：${end?`${mmss(end.t)}（${end.d}）`:'未完成'}`,`返回次數：${cnt('back')}`,`幫我挑：開 ${cnt('pickHelp')} 次，套用 ${cnt('pickApply')} 次`,`放大預覽：${cnt('lightbox')} 次`,`拖曳排序：${cnt('reorder')} 次`,`語音輸入：${cnt('mic')} 次`,`選的照片（依順序）：${S.photos.map(i=>PH[i]).join('、')||'無'}`,`用到的文字方法：${tm.join('、')||'無'}`,`圖文配法：${hasLayout()&&S.layout?LAYOUTS.find(x=>x[0]===S.layout)[1]:'—'}`,`整理方式：${S.method?METH.find(x=>x[0]===S.method)[1]:'—'}`,`複製指令：${cnt('copyPrompt')} 次`,`預覽：${cnt('preview')} 次`,`預覽頁直接改字：${S.edited?'有':'沒有'}`,`標題：${S.title||'—'}`,`日期：${range()}`,'',`畫面順序：`];
+ const L=[`Recapp 使用者測試紀錄`,`總時間：${mmss((ev.find(x=>x.type==='finish')||ev[ev.length-1]||{t:0}).t)}`,`發佈完成：${end?`${mmss(end.t)}（${end.d}）`:'未完成'}`,`返回次數：${cnt('back')}`,`幫我挑：開 ${cnt('pickHelp')} 次，套用 ${cnt('pickApply')} 次，在建議裡調整 ${cnt('pickReorder')+cnt('pickEdit')} 次`,`放大預覽：${cnt('lightbox')} 次`,`拖曳排序：${cnt('reorder')} 次`,`語音輸入：${cnt('mic')} 次`,`選的照片（依順序）：${S.photos.map(i=>PH[i]).join('、')||'無'}`,`用到的文字方法：${tm.join('、')||'無'}`,`圖文配法：${hasLayout()&&S.layout?LAYOUTS.find(x=>x[0]===S.layout)[1]:'—'}`,`整理方式：${S.method?METH.find(x=>x[0]===S.method)[1]:'—'}`,`複製指令：${cnt('copyPrompt')} 次`,`預覽：${cnt('preview')} 次`,`預覽頁直接改字：${S.edited?'有':'沒有'}`,`標題：${S.title||'—'}`,`日期：${range()}`,'',`畫面順序：`];
  ev.filter(x=>['screen','back','pickHelp','pickApply','lightbox','reorder','mic','published','finish','start','layout','method','copyPrompt','preview','tutorial'].includes(x.type)).forEach(x=>L.push(`${mmss(x.t)}  ${{screen:'畫面',back:'返回',pickHelp:'開幫我挑',pickApply:'套用建議',lightbox:'放大預覽',reorder:'拖曳排序',mic:'語音輸入',published:'發佈',finish:'結束任務',start:'開始任務',layout:'選圖文配法',method:'選整理方式',copyPrompt:'複製指令',preview:'預覽',tutorial:'教學'}[x.type]} ${x.d}`));return L.join('\n')}
 function openLog(){const sc=document.createElement('div');sc.className='scrim';sc.dataset.act='micCancel';const sh=document.createElement('div');sh.className='sheet';sh.setAttribute('role','dialog');sh.setAttribute('aria-label','主持人紀錄');
  sh.innerHTML=`<div class="grab"></div><h3>主持人紀錄</h3><p class="sub">這次操作的時間、路徑和用到的功能。</p><textarea id="logta" readonly rows="14" style="font-size:12px;line-height:1.6;padding:12px">${esc(logText())}</textarea><div style="display:flex;gap:10px;margin-top:12px"><button class="btn ghost" data-act="restart">重新開始測試</button><button class="btn" data-act="copyLog">複製紀錄</button></div>`;phone.append(sc,sh)}
@@ -1333,14 +1346,29 @@ function openLB(start){LOGX('lightbox',PHD[start]);const lb=document.createEleme
 const PICK=[[7, "封面", "有人、有夕陽，最能帶出這趟的心情，適合當第一張。"], [25, "開始", "第一天上班，故事從這裡開始。"], [19, "打工", "和同事的照片，代表打工的日常。"], [16, "想家", "室友煮的滷肉飯，想家的那段很重要。"], [15, "室友", "室友的生日，生活裡溫暖的一刻。"], [11, "旅行", "三張日出裡最清楚、最正的一張。"], [20, "你自己", "三張自拍裡光線最自然的一張，讓大家看到你。"], [3, "道別", "最後一天的合照，兩張裡沒有人動到的那張。"], [0, "結尾", "機場告別，旅程的最後一幕。"]];
 const ALT=[12, 14, 24, 21];
 const SKIP=[["很像的照片，留一張就好", [[10, "和日出 A 幾乎一樣，還有點歪"], [9, "手震糊掉了"], [2, "有人動到，畫面糊了"], [8, "自拍留一張就好"], [5, "自拍留一張就好"]]], ["不小心拍到的", [[13, "幾乎全黑，口袋誤觸"], [4, "拍到地板和鞋子"]]], ["資料和截圖，比較像紀錄", [[18, "發票"], [22, "班表"], [1, "機票截圖，有個人資料"], [17, "薪資單，有個人資料"], [23, "WiFi 密碼，私人資訊"]]]];
-function openPick(){LOGX('pickHelp');S.pickExtra=[];const sc=document.createElement('div');sc.className='scrim';sc.dataset.act='micCancel';const sh=document.createElement('div');sh.className='sheet';sh.setAttribute('role','dialog');sh.setAttribute('aria-label','幫我挑照片');
+function openPick(){LOGX('pickHelp');const sc=document.createElement('div');sc.className='scrim';sc.dataset.act='micCancel';const sh=document.createElement('div');sh.className='sheet';sh.setAttribute('role','dialog');sh.setAttribute('aria-label','幫我挑照片');
  sh.innerHTML=`<div class="grab"></div><h3>正在看你的 ${PH.length} 張照片⋯</h3><p class="sub">看人物、光線、有沒有重複、是不是不小心拍到的，還有拍攝的先後。</p><div class="scan">${PH.map((t,i)=>`<div style="--i:${i%18}">${pimg(i)}</div>`).join('')}<i class="beam"></i></div>`;
- phone.append(sc,sh);
- setTimeout(()=>{if(!sh.isConnected)return;sh.innerHTML=`<div class="grab"></div><h3>建議這 ${PICK.length} 張，照時間說一個故事</h3><p class="sub">理由寫在旁邊，不喜歡就換掉。套用後還可以拖曳調整順序。</p>
-  <div class="sugs">${PICK.map(([i,tag,why],k)=>`<div class="sug" style="--i:${k}"><span class="sth">${pimg(i)}<b>${k+1}</b></span><span class="grow"><strong>${PH[i]}<em>${tag}</em></strong><small>${why}</small></span></div>`).join('')}</div>
-  <p class="lbl" style="margin:16px 0 8px">想多放也可以加</p><div class="altrow">${ALT.map(i=>`<span class="sth">${pimg(i)}</span>`).join('')}</div>
-  <details class="skipd"><summary>已略過 ${SKIP[0][1].length} 張相似照片</summary>${SKIP[0][1].map(([i,why])=>`<div class="sug mute"><span class="sth">${pimg(i)}</span><span class="grow"><strong>${PH[i]}</strong><small>${why}</small></span><button class="pillbtn" data-act="pickAdd" data-v="${i}">加回</button></div>`).join('')}</details>
-  <div class="pickfoot"><button class="btn ghost" data-act="micCancel">我自己選</button><button class="btn" data-act="applyPick">套用這 ${PICK.length} 張</button></div>`},1900)}
+ phone.append(sc,sh);S.pickDraft=PICK.map(x=>x[0]);
+ setTimeout(()=>{if(!sh.isConnected)return;sh.innerHTML=`<div class="grab"></div><h3 id="pkh"></h3><p class="sub">理由寫在旁邊。按住左邊的 ≡ 拖曳可以調整順序，不要的按 ✕ 拿掉。</p>
+  <div class="sugs pkl" id="pkl"></div>
+  <p class="lbl" style="margin:16px 0 8px">想多放也可以加</p><div class="altrow" id="pka"></div>
+  <details class="skipd" id="pks"></details>
+  <div class="pickfoot"><button class="btn ghost" data-act="micCancel">我自己選</button><button class="btn" data-act="applyPick" id="pkgo"></button></div>`;drawPick(sh)},1900)}
+const PICKWHY=i=>{const p=PICK.find(x=>x[0]===i);if(p)return [p[1],p[2]];const s=SKIP[0][1].find(x=>x[0]===i);if(s)return ['你加的',s[1]];return ['你加的','你自己加進來的照片。']};
+function drawPick(sh){const d=S.pickDraft,n=d.length,L=sh.querySelector('#pkl');if(L.dataset.drawn)L.classList.add('still');L.dataset.drawn=1;
+ sh.querySelector('#pkh').textContent=n?`建議這 ${n} 張，照時間說一個故事`:'還沒有照片，從下面加幾張吧';
+ sh.querySelector('#pkl').innerHTML=d.map((i,k)=>{const [tag,why]=PICKWHY(i);return `<div class="sug pk" data-k="${k}"><button class="pkd" data-k="${k}" aria-label="拖曳調整 ${PH[i]} 的順序（也可以用上下鍵）">${'<i></i>'.repeat(3)}</button><span class="sth">${pimg(i)}<b>${k+1}</b></span><span class="grow"><strong>${PH[i]}<em>${k===0?'封面':tag}</em></strong><small>${why}</small></span><button class="ib sm pkx" data-act="pkDel" data-v="${k}" aria-label="拿掉 ${PH[i]}">${I('x')}</button></div>`}).join('')||'<p class="empty">建議清單是空的。</p>';
+ const alt=[...ALT,...PICK.map(x=>x[0])].filter((v,j,a)=>a.indexOf(v)===j&&!d.includes(v));
+ sh.querySelector('#pka').innerHTML=alt.length?alt.map(i=>`<button class="sth pkadd" data-act="pkAdd" data-v="${i}" aria-label="加入 ${PH[i]}">${pimg(i)}<b class="plus">${I('plus')}</b></button>`).join(''):'<p class="empty" style="margin:0">都加進去了。</p>';
+ const sim=SKIP[0][1];sh.querySelector('#pks').innerHTML=`<summary>已略過 ${sim.filter(([i])=>!d.includes(i)).length} 張相似照片</summary>${sim.map(([i,why])=>{const on=d.includes(i);return `<div class="sug mute"><span class="sth">${pimg(i)}</span><span class="grow"><strong>${PH[i]}</strong><small>${why}</small></span><button class="pillbtn ${on?'on':''}" data-act="${on?'pkDelId':'pkAdd'}" data-v="${i}">${on?'已加回':'加回'}</button></div>`}).join('')}`;
+ const go=sh.querySelector('#pkgo');go.textContent=n?`套用這 ${n} 張`:'先加一張照片';go.disabled=!n;bindPickDrag(sh)}
+function bindPickDrag(sh){const list=sh.querySelector('#pkl');
+ list.querySelectorAll('.pkd').forEach(h=>{h.addEventListener('pointerdown',ev=>{ev.preventDefault();const row=h.closest('.pk'),from=+h.dataset.k,y0=ev.clientY,hgt=row.getBoundingClientRect().height+8;let to=from,moved=false;h.setPointerCapture(ev.pointerId);
+  const mv=e=>{const dy=e.clientY-y0;if(Math.abs(dy)>4)moved=true;if(!moved)return;row.classList.add('drag');row.style.transform=`translateY(${dy}px)`;to=Math.max(0,Math.min(S.pickDraft.length-1,from+Math.round(dy/hgt)));
+   list.querySelectorAll('.pk').forEach(o=>{if(o===row)return;const k=+o.dataset.k;let s=0;if(from<to&&k>from&&k<=to)s=-hgt;if(from>to&&k<from&&k>=to)s=hgt;o.style.transform=s?`translateY(${s}px)`:''})};
+  const up=()=>{h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);h.removeEventListener('pointercancel',up);if(moved&&to!==from){const [p]=S.pickDraft.splice(from,1);S.pickDraft.splice(to,0,p);LOGX('pickReorder')}drawPick(sh)};
+  h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up)});
+  h.addEventListener('keydown',ev=>{if(!['ArrowUp','ArrowDown'].includes(ev.key))return;ev.preventDefault();const from=+h.dataset.k,to=from+(ev.key==='ArrowDown'?1:-1);if(to<0||to>=S.pickDraft.length)return;const [p]=S.pickDraft.splice(from,1);S.pickDraft.splice(to,0,p);drawPick(sh);sh.querySelector(`.pkd[data-k="${to}"]`)?.focus()})})}
 /* drag to reorder the selected photos */
 function bindOrder(){const ord=curEl&&curEl.querySelector('#ord');if(!ord)return;
  ord.querySelectorAll('.oi').forEach(it=>{it.addEventListener('pointerdown',ev=>{const x0=ev.clientX,w=it.getBoundingClientRect().width+8,from=+it.dataset.i;let moved=false,to=from;it.setPointerCapture(ev.pointerId);
@@ -1384,7 +1412,7 @@ const ACT={
  photo:e=>{const i=+e.dataset.v,k=S.photos.indexOf(i),f=S.pf??S.photos[0];if(k<0){S.photos.push(i);S.pf=i}else if(f===i){S.photos.splice(k,1);S.pf=S.photos[S.photos.length-1]??null}else S.pf=i;refresh()},
  lb:e=>openLB(+e.dataset.v),
  pickHelp:()=>openPick(),
- applyPick:()=>{LOGX('pickApply');S.photos=[...PICK.map(x=>x[0]),...S.pickExtra];S.pf=S.photos[0];phone.querySelectorAll('.scrim,.sheet').forEach(x=>x.remove());refresh();toast('已照建議排好，可以再拖曳調整')},
+ applyPick:()=>{if(!S.pickDraft.length)return;LOGX('pickApply');S.photos=S.pickDraft.slice();S.pf=S.photos[0];phone.querySelectorAll('.scrim,.sheet').forEach(x=>x.remove());refresh();toast('已照建議排好，可以再拖曳調整')},
  photoDone:()=>{S.done.photo=true;S.just='photo';show('list',-1)},
  recallBack:()=>{if(S.ri>0){S.ri--;show('recall',-1)}else back()},
  recallNext:()=>{const N=Math.min(3,(S.photos.length||3));if(S.ri<N-1){S.ri++;show('recall',1)}else{S.ri=0;backToText('recall')}},
@@ -1423,6 +1451,9 @@ const ACT={
  composeDone:()=>{S.done.text=true;S.just='text';LOGX('composeDone');if(!S.done.photo){show('list',-1);toast('文字好了，還差照片');return}go('gen')},
  pv:e=>{LOGX('preview',e.dataset.v);openPreview(e.dataset.v,e.dataset.m||'sample')},
  tut:()=>openTut(),
+ pkAdd:e=>{const i=+e.dataset.v;if(!S.pickDraft.includes(i))S.pickDraft.push(i);LOGX('pickEdit','加入 '+PH[i]);drawPick(e.closest('.sheet'))},
+ pkDel:e=>{const k=+e.dataset.v,[i]=S.pickDraft.splice(k,1);LOGX('pickEdit','拿掉 '+PH[i]);drawPick(e.closest('.sheet'))},
+ pkDelId:e=>{const k=S.pickDraft.indexOf(+e.dataset.v);if(k>=0)S.pickDraft.splice(k,1);drawPick(e.closest('.sheet'))},
  pickAdd:e=>{const i=+e.dataset.v,k=S.pickExtra.indexOf(i);k>=0?S.pickExtra.splice(k,1):S.pickExtra.push(i);e.textContent=k>=0?'加回':'已加回';e.classList.toggle('on',k<0);const b=phone.querySelector('[data-act=applyPick]');if(b)b.textContent=`套用這 ${PICK.length+S.pickExtra.length} 張`},
  finish:()=>{LOGX('finish');phone.querySelectorAll('.scrim,.sheet,.conf').forEach(x=>x.remove());show('thanks',1)},
  log:()=>openLog(),
